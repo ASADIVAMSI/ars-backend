@@ -1,11 +1,16 @@
 package com.codegnan.app.arsbackend.entity;
 
+
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
+import jakarta.validation.constraints.NotBlank;
+
 
 @Entity
 @Table(name = "users")
@@ -16,16 +21,21 @@ public class User {
 	@Column(name = "user_id")
 	private int userId;
 	
+	
 	@Column(name = "full_name")
+	@NotBlank(message = "Full Name cannot be left blank")
 	private String fullName;
 	
 	@Column(name = "email")
+	@NotBlank(message = "Email cannot be left blank")
 	private String email;
 	
 	@Column(name = "password")
+	@NotBlank(message = "Password cannot be left blank")
 	private String password;
 	
 	@Column(name = "role")
+	@NotBlank(message = "Role cannot be left blank")
 	private String role;
 
 	public User() {

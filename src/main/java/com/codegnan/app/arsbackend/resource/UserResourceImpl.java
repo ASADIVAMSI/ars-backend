@@ -9,33 +9,46 @@ import jakarta.ws.rs.FormParam;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 
+
 @Component
-@Path("/user") //ENDPOINT URL
-public class UserResourceImpl implements UserResource{
-	
+@Path("/user") //ENDPOIN URL
+public class UserResourceImpl implements UserResource {
 	private UserService userService;
-	
-	private UserResourceImpl(UserService userService) {
-		this.userService = userService ;
+
+	public UserResourceImpl(UserService userService) {
+	    this.userService = userService;
 	}
-	
+
 	@POST
-	@Path("/signup")
-	public String signUp(@FormParam("fname") String fullName,@FormParam("email")String email,@FormParam("pass")String password,@FormParam("role")String role) {
-		
+	public String signUp(@FormParam("fname") String fullName,@FormParam("email") String email,@FormParam("password") String password,@FormParam("role") String role) {
 		String responseText = "failure";
-		
+
 		User user = new User();
 		user.setFullName(fullName);
 		user.setEmail(email);
 		user.setPassword(password);
 		user.setRole(role);
 		
-		boolean isSignUpSuccessfull = userService.signUp(user);
-		if(isSignUpSuccessfull) {
+		boolean isSignUpSuccessful = userService.signUp(user);
+		if (isSignUpSuccessful) {
 			responseText = "success";
 		}
-		
 		return responseText;
+
+	}
+	@POST
+	@Path("/signin") //ENDPOINT URL
+	public String signIn(
+	        @FormParam("email") String email,
+	        @FormParam("password") String password) {
+
+	    boolean isLoginSuccessful =
+	            userService.signIn(email, password);
+
+	    if (isLoginSuccessful) {
+	        return "success";
+	    }
+
+	    return "failure";
 	}
 }
